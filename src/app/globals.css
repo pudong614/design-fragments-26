@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
-  --font-heading: var(--font-sans);
+  --font-sans: "MiSans VF", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-heading: "Bricolage Grotesque", "Avenir Next", "Trebuchet MS", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,8 +49,8 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.956 0 0);
+  --foreground: oklch(0.14 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -81,6 +81,14 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --page-accent: oklch(0.458 0.261 264.5);
+  --page-overlay: oklch(0 0 0 / 0.05);
+  --page-line: oklch(0 0 0 / 0.08);
+  --page-text-title: oklch(0 0 0 / 0.9);
+  --page-text-body: oklch(0 0 0 / 0.84);
+  --page-text-secondary: oklch(0 0 0 / 0.6);
+  --page-text-caption: oklch(0 0 0 / 0.4);
+  --page-shadow: 0 16px 40px rgb(0 0 0 / 0.13), 0 6px 12px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
 }
 
 .dark {
@@ -115,6 +123,14 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --page-accent: oklch(0.615 0.211 256.2);
+  --page-overlay: oklch(1 0 0 / 0.1);
+  --page-line: oklch(1 0 0 / 0.1);
+  --page-text-title: oklch(1 0 0 / 0.96);
+  --page-text-body: oklch(1 0 0 / 0.8);
+  --page-text-secondary: oklch(1 0 0 / 0.6);
+  --page-text-caption: oklch(1 0 0 / 0.4);
+  --page-shadow: 0 16px 40px rgb(0 0 0 / 0.5), 0 6px 12px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.2);
 }
 
 @layer base {
@@ -123,8 +139,23 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "ss01" on, "ss06" on, "ss07" on;
   }
   html {
     @apply font-sans;
+  }
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  ::selection {
+    color: var(--page-accent);
+    background: color-mix(in oklab, var(--page-accent) 8%, transparent);
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
   }
 }
